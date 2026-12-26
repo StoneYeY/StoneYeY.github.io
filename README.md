@@ -4,12 +4,12 @@ Static site for GitHub Pages. No build step: plain HTML, one stylesheet, one scr
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: intro, playable fretboard, selected work, numbers |
+| `index.html` | Home: intro, selected work, numbers |
 | `timeline.html` | Experience timeline. The chart reads the JSON block `#score-data` in the page |
 | `projects.html` | Case studies (Side A = Spangle.ai, Side B = earlier) |
 | `about.html` | Bio, how I work, skills, education, contact |
 | `assets/site.css` | All styles. Colors and fonts are the tokens at the top |
-| `assets/site.js` | Theme and sound toggles, string synth, timeline chart, pitch-class wheel |
+| `assets/site.js` | Theme toggle, timeline chart, pitch-class wheel |
 
 ## Editing
 

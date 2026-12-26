@@ -33,17 +33,12 @@
       <a href="about.html" aria-current="page">About</a>
     </nav>
     <div class="controls">
-      <button class="ctl" id="sound-toggle" type="button" aria-pressed="false" aria-label="Sound">
-        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6v4h2.5L8 13V3L4.5 6z"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9"/></svg>
-        <span class="ctl-text">Sound off</span>
-      </button>
       <button class="ctl" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">
         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
         <span class="ctl-text">Light</span>
       </button>
     </div>
   </header>
-  <div class="strings strings--strip"><canvas aria-hidden="true"></canvas></div>
 
   <main id="main">
     <section class="wrap page-head page-head--portrait">
@@ -71,11 +66,10 @@
 
     <section class="wrap section">
       <div class="two-col">
-        <h2>Guitar, and why it matters here</h2>
+        <h2><span class="icon-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>Guitar, and why it matters here</h2>
         <div class="prose">
           <p>I play guitar and the dizi, a Chinese bamboo flute, and I have played club gigs with jazz, funk, hip-hop and rock musicians. I also record and mix.</p>
           <p>Most of my early technical work followed the same interest: a reverb plugin in C++, a pitch detector, a query-by-humming system, then models that generate music. The paper is the point where the two met. It asks whether a musician can tell a diffusion model which notes to play.</p>
-          <p>The strings at the top of each page are a small Karplus-Strong synthesizer built for this site. Turn sound on, pick a chord on the home page, and strum.</p>
                   </div>
       </div>
     </section>
@@ -142,10 +136,10 @@
           <p class="muted">Write to me about ranking and retrieval, LLM systems, evaluation or ML serving.</p>
         </div>
         <ul class="contact-list">
-          <li><span class="label">Email</span><a href="mailto:stoneyey99@gmail.com">stoneyey99@gmail.com</a></li>
-          <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/stoneye">linkedin.com/in/stoneye</a></li>
-          <li><span class="label">Paper</span><a href="https://arxiv.org/abs/2609.04516">arxiv.org/abs/2609.04516</a></li>
-          <li><span class="label">Based in</span><span>New York, NY</span></li>
+          <li><span class="label with-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email</span><a href="mailto:stoneyey99@gmail.com">stoneyey99@gmail.com</a></li>
+          <li><span class="label with-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</span><a href="https://www.linkedin.com/in/stoneye">linkedin.com/in/stoneye</a></li>
+          <li><span class="label with-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Paper</span><a href="https://arxiv.org/abs/2609.04516">arxiv.org/abs/2609.04516</a></li>
+          <li><span class="label with-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Based in</span><span>New York, NY</span></li>
         </ul>
       </div>
     </section>
@@ -153,7 +147,7 @@
 
   <footer class="wrap site-footer">
     <div class="footer-grid">
-      <p><span class="label">Contact</span><br><a href="mailto:stoneyey99@gmail.com">stoneyey99@gmail.com</a></p>
+      <p><a class="with-icon" href="mailto:stoneyey99@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>stoneyey99@gmail.com</a></p>
       <ul class="footer-links">
         <li><a href="https://www.linkedin.com/in/stoneye">LinkedIn</a></li>
         <li><a href="https://arxiv.org/abs/2609.04516">Paper on arXiv</a></li>

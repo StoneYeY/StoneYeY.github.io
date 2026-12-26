@@ -1,6 +1,5 @@
 /* Stone Ye — personal site
-   Layout idea: a quiet left-aligned page on manuscript paper; six guitar strings are the
-   only ornament and they are playable. Colours borrow from classic guitar finishes. */
+   Layout idea: a quiet left-aligned page on manuscript paper; with a few plain icons. Colours borrow from classic guitar finishes. */
 :root {
   --paper: #f4f3ee;      /* olympic white */
   --paper-2: #e9e7df;    /* raised / inset surfaces */
@@ -115,6 +114,7 @@ ul, ol { margin: 0; padding: 0; }
 .site-header {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem;
   padding-block: 1.1rem;
+  background: linear-gradient(var(--line), var(--line)) bottom center / calc(100% - 2 * var(--gutter)) 1px no-repeat;
 }
 .brand {
   display: inline-flex; align-items: center; gap: 0.6rem;
@@ -142,31 +142,13 @@ ul, ol { margin: 0; padding: 0; }
 .ctl[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .ctl svg { width: 1rem; height: 1rem; flex: none; }
 
-/* ---------- Strings (canvas) ---------- */
-.strings { position: relative; display: block; }
-.strings canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
-.strings--neck {
-  height: clamp(170px, 22vw, 250px);
-  background: #2c1d17;           /* rosewood, same in both themes: it is an object, not a surface */
-  border-block: 1px solid #120b08;
+/* ---------- Icons ---------- */
+.icon { width: 1.1em; height: 1.1em; flex: none; }
+.with-icon { display: inline-flex; align-items: center; gap: 0.5rem; }
+.icon-badge {
+  display: flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; margin-bottom: 0.9rem;
+  border-radius: 50%; background: var(--red); color: var(--on-accent); font-size: 1.15rem;
 }
-.strings--strip { height: 64px; }
-.neck-bar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem;
-  padding-block: 0.9rem;
-}
-.chords { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
-.chord {
-  font: inherit; font-family: var(--font-mono); font-size: 0.875rem;
-  min-width: 2.75rem; min-height: 2.25rem; padding: 0.3rem 0.7rem;
-  color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; cursor: pointer;
-}
-.chord:hover { border-color: var(--ink-2); }
-.chord[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--on-accent); }
-.readout { margin-inline-start: auto; min-width: 13rem; text-align: right; min-height: 1.3em; }
-.neck-hint { order: 3; flex: 0 0 100%; color: var(--ink-2); font-size: 0.9375rem; }
-.hint-touch { display: none; }
-@media (hover: none) { .hint-mouse { display: none; } .hint-touch { display: inline; } }
 
 /* ---------- Home ---------- */
 .hero { padding-block: clamp(1rem, 2.5vw, 2rem) clamp(1.25rem, 2.5vw, 2rem); }
@@ -193,7 +175,7 @@ ul, ol { margin: 0; padding: 0; }
 .section { padding-block: clamp(2.5rem, 7vw, 5.5rem); }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.75rem; }
 /* the rule between sections stays inside the gutter, in line with the text */
-.section + .section { background: linear-gradient(var(--line), var(--line)) top center / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
+.section + .section, .hero + .section { background: linear-gradient(var(--line), var(--line)) top center / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
 
 /* Setlist rows (home + projects index) */
 .setlist { list-style: none; border-top: 1px solid var(--ink); }
@@ -235,7 +217,6 @@ ul, ol { margin: 0; padding: 0; }
 .score .staff { stroke: var(--nickel); stroke-opacity: 0.55; stroke-width: 1; }
 .score .barline { stroke: var(--line); stroke-width: 1; }
 .score text { font-family: var(--font-mono); fill: var(--ink-2); font-size: 12px; }
-.score .tabclef { font-family: var(--font-display); font-weight: 800; fill: var(--ink); font-size: 28px; }
 .score .note rect { fill: var(--ink); }
 .score .note.study rect { fill: var(--blue); }
 .score .note.now rect { fill: var(--red); }
@@ -243,7 +224,7 @@ ul, ol { margin: 0; padding: 0; }
 .score .note:hover rect, .score .note:focus-visible rect { opacity: 0.8; }
 .score a { cursor: pointer; }
 .score-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 0.75rem; }
-.scroll-cue { display: none; }
+.key.scroll-cue { display: none; }
 .key { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink-2); font-size: 0.9375rem; }
 .key i { width: 1.6rem; height: 0.6rem; border-radius: 3px; background: var(--ink); display: inline-block; }
 .key .study { background: var(--blue); }
@@ -329,7 +310,7 @@ article.case:first-of-type { border-top: 0; padding-top: 1rem; }
   .chapter { grid-template-columns: minmax(0, 1fr); padding-block: 1.75rem; }
   .chapter-when { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline; }
   .chapter-when > * { white-space: nowrap; }
-  .scroll-cue { display: inline-flex; }
+  .key.scroll-cue { display: inline-flex; }
 }
 @media (max-width: 780px) {
   .ctl .ctl-text { display: none; }
@@ -343,7 +324,6 @@ article.case:first-of-type { border-top: 0; padding-top: 1rem; }
   .setlist a { grid-template-columns: 2.4rem minmax(0, 1fr); }
   .track-meta { grid-column: 2; text-align: left; white-space: normal; }
   .case-head { grid-template-columns: 2.4rem minmax(0, 1fr); }
-  .readout { margin-inline-start: 0; min-width: 100%; text-align: left; }
   .contact-list li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
   .school { grid-template-columns: minmax(0, 1fr); }
   .facts div { grid-template-columns: 4.75rem 1fr; }
@@ -351,13 +331,13 @@ article.case:first-of-type { border-top: 0; padding-top: 1rem; }
 }
 
 /* Without scripting the interactive pieces would be empty boxes: hide them. */
-html:not(.js) :is(.strings, .neck-bar, .controls, .score-wrap, .score-legend, .wheel) { display: none; }
+html:not(.js) :is(.controls, .score-wrap, .score-legend, .wheel) { display: none; }
 
 @media print {
   :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
     --paper: #fff; --paper-2: #f3f3f3; --ink: #000; --ink-2: #333; --line: #bbb;
     --blue: #1e5a8a; --red: #cf4027; --nickel: #888; --bronze: #a8824f; --on-accent: #fff; color-scheme: light;
   }
-  .strings, .neck-bar, .controls, .skip, .back { display: none !important; }
+  .controls, .skip, .back { display: none !important; }
   body { background: #fff; color: #000; }
 }

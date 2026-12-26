@@ -6,7 +6,7 @@
   <title>Stone Ye</title>
   <meta name="description" content="Stone (Yushi) Ye is an AI and ML engineer in New York working on recommendation, search and LLM systems, and the evaluation that decides whether they ship.">
   <meta property="og:title" content="Stone Ye, AI and ML engineer">
-  <meta property="og:description" content="Recommendation, search and LLM systems for production. I also play guitar, and the strings on this site are playable.">
+  <meta property="og:description" content="Recommendation, search and LLM systems for production. I also play guitar.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://stoneyey.github.io/assets/og.png">
   <meta property="og:url" content="https://stoneyey.github.io/">
@@ -36,10 +36,6 @@
       <a href="about.html">About</a>
     </nav>
     <div class="controls">
-      <button class="ctl" id="sound-toggle" type="button" aria-pressed="false" aria-label="Sound">
-        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6v4h2.5L8 13V3L4.5 6z"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9"/></svg>
-        <span class="ctl-text">Sound off</span>
-      </button>
       <button class="ctl" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">
         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
         <span class="ctl-text">Light</span>
@@ -55,9 +51,9 @@
         <div class="stack" style="--gap:1.5rem">
           <p class="lede">I build recommendation, search and LLM systems for production, and the evaluation that decides whether they ship.</p>
           <div class="hero-links">
-            <a class="btn btn--solid" href="projects.html">See the projects</a>
+            <a class="btn btn--solid" href="projects.html">See the projects<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn" href="timeline.html">Timeline</a>
-            <a class="btn" href="mailto:stoneyey99@gmail.com">Email me</a>
+            <a class="btn" href="mailto:stoneyey99@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email me</a>
           </div>
         </div>
         <dl class="facts">
@@ -69,23 +65,6 @@
       </div>
     </section>
 
-    <div class="strings strings--neck" data-readout="readout">
-      <canvas role="img" aria-label="A guitar fretboard with six strings. Use the chord and strum buttons below to play it."></canvas>
-    </div>
-    <div class="wrap neck-bar">
-      <div class="chords" role="group" aria-label="Chord">
-        <span class="label">Chord</span>
-        <button class="chord" type="button" data-chord="G">G</button>
-        <button class="chord" type="button" data-chord="D">D</button>
-        <button class="chord" type="button" data-chord="Em">Em</button>
-        <button class="chord" type="button" data-chord="C">C</button>
-        <button class="chord" type="button" data-chord="Am">Am</button>
-        <button class="chord" type="button" data-chord="Open">Open</button>
-        <button class="chord" type="button" data-strum>Strum</button>
-      </div>
-      <p class="neck-hint"><span class="hint-mouse">Move across the strings to strum. Click a fret to play that note. Turn sound on to hear it.</span><span class="hint-touch">Tap a fret to play a note, or press Strum. Turn sound on to hear it.</span></p>
-      <p class="label readout" id="readout" aria-live="polite"></p>
-    </div>
 
     <section class="wrap section">
       <div class="section-head">
@@ -132,9 +111,9 @@
 
     <section class="wrap section">
       <div class="two-col">
-        <h2>Music and machines</h2>
+        <h2><span class="icon-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>Music and machines</h2>
         <div class="stack measure" style="--gap:1rem">
-          <p>I play guitar, and most of my early engineering was about sound: a reverb plugin, a pitch detector, a query-by-humming system, then models that generate music. The fretboard above is a small Karplus-Strong synthesizer built for this site. Each string is a plucked-string model, tuned E A D G B e.</p>
+          <p>I play guitar, and most of my early engineering was about sound: a reverb plugin, a pitch detector, a query-by-humming system, then models that generate music.</p>
           <p>Tuning a guitar, I start by ear and finish against a reference. On models I do the same: form a guess from examples, check it against a held-out reference, and let the reference win.</p>
           <p><a href="about.html">More about me</a></p>
         </div>
@@ -144,7 +123,7 @@
 
   <footer class="wrap site-footer">
     <div class="footer-grid">
-      <p><span class="label">Contact</span><br><a href="mailto:stoneyey99@gmail.com">stoneyey99@gmail.com</a></p>
+      <p><a class="with-icon" href="mailto:stoneyey99@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>stoneyey99@gmail.com</a></p>
       <ul class="footer-links">
         <li><a href="https://www.linkedin.com/in/stoneye">LinkedIn</a></li>
         <li><a href="https://arxiv.org/abs/2609.04516">Paper on arXiv</a></li>
