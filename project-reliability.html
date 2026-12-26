@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Failures that announce themselves | Stone Ye</title>
+  <meta name="description" content="Alarms sized from measured noise, a race in an artifact copy, and catalog updates that cannot overlap.">
+  <meta name="author" content="Stone Ye">
+  <meta property="og:title" content="Failures that announce themselves | Stone Ye">
+  <meta property="og:description" content="Alarms sized from measured noise, a race in an artifact copy, and catalog updates that cannot overlap.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://stoneyey.github.io/source/images/og.png">
+  <meta property="og:url" content="https://stoneyey.github.io/project-reliability.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://stoneyey.github.io/project-reliability.html">
+  <link rel="icon" href="source/favicon/guitar.png">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=Crimson+Text:400,600|Open+Sans:300,400,600,800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="source/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar navbar-light px-1 py-3 my-3 mb-sm-5 site-nav" aria-label="Main">
+    <a class="navbar-brand" href="index.html">Stone Ye</a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item active"><a class="nav-link" href="index.html">Projects</a></li>
+      <li class="nav-item"><a class="nav-link" href="timeline.html">Timeline</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <div class="row">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5">
+        <div class="hovereffect project-cover"><div class="cover cover--icon" style="background-image:linear-gradient(135deg, #f8d9e3, #e6d3f3)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></div></div>
+      </div>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5">
+        <p class="kicker">Spangle.ai · Reliability</p>
+        <h1>Failures that announce themselves</h1>
+        <p class="project-lede">Alarms on start-up failures, the root cause of a deploy race, and catalog updates that cannot overlap.</p>
+        <p class="project-meta">Sep – Dec 2026 · alarms, root-cause analysis and fixes were mine</p>
+      </div>
+    </div>
+    <div class="row">
+      <aside class="col-lg-4 col-12 pt-3 px-4 pr-lg-5" aria-label="Results">
+        <ul class="results">
+          <li><b>59 of 59</b><span>Traceback events from a recorded crash sample matched by the start-up failure filter, with no match on request-time tracebacks.</span></li>
+          <li><b>4 seconds</b><span>How far apart the copy and the upload were in the reconstructed timeline.</span></li>
+          <li><b>23 tests</b><span>Contract tests written before the serialized trigger. On its first real feed file the whole chain ran unattended.</span></li>
+          <li><b>40 → 0</b><span>Empty recommendation lists for 40 removed landing products in a replay on real artifacts, with no sold-out card shown.</span></li>
+        </ul>
+        <p class="note"><b>Status.</b> The alarms are live.</p>
+      </aside>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5">
+        <div class="portfolio-content">
+          <h2>The problem</h2>
+          <p>A multi-tenant search and recommendation service on AWS SageMaker refreshes its catalogs and redeploys on a schedule. Automatic rollback protects shoppers from a bad deploy, but a rollback is not a request error, so request-level alarms cannot see it. I wanted start-up failures and failed retrains to raise an alert with the reason attached.</p>
+          <h2>What I did</h2>
+          <ul>
+            <li>Scanned 60 days of metrics and logs before picking thresholds, so each alarm sits above measured noise.</li>
+            <li>Rewrote the alarm tool to read resource names from the live endpoint, so alarm targets are derived and never typed by hand.</li>
+            <li>Added a start-up failure alarm on a log metric filter, tested against a recorded crash sample and against request-time tracebacks that must not match. Forwarded alarms to one channel, with each forwarding role allowed to do only that.</li>
+            <li>Root cause of a deploy failure: a race between an artifact copy job and a training upload. I rebuilt the timeline to the second from versioned object sizes, and wrote a fix that records object versions at the stability check and copies exactly those.</li>
+            <li>Serialized the per-tenant catalog update trigger: wait while a tenant's pipeline runs, start pending updates oldest first, skip duplicates, and use an idempotency token. The behavior was written as contract tests first.</li>
+            <li>Added a 14-day keep window to the incremental update, so a product dropped from a retailer's feed keeps its recommendation list and no sold-out item is shown.</li>
+          </ul>
+          <h2>What I learned</h2>
+          <p>Zero server errors does not mean healthy. A system that rolls back by itself hides its own failures unless the rollback is an event someone sees. I test each alarm against a real failure sample before relying on it, and I look for the absence of a success as well as the presence of a failure.</p>
+          <p>An automatic catalog refresh is part of "onboarded". I now set up the update trigger in the same change as the onboarding, not as a follow-up.</p>
+          <p class="hashtags"><b>#AWS SageMaker #CloudWatch #EventBridge #Lambda #S3 versioning #IAM #pytest</b></p>
+        </div>
+      </div>
+    </div>
+    <nav class="project-nav" aria-label="More projects">
+      <a href="project-search.html" rel="prev"><span class="dir">← Previous</span>Search a merchandiser can steer</a>
+      <a class="all" href="index.html">All projects</a>
+      <a href="project-pitch-steering.html" rel="next"><span class="dir">Next →</span>Steering a music model toward a melody</a>
+    </nav>
+  </main>
+  <footer class="site-foot">
+    <div class="row d-flex justify-content-center social">
+    <a class="btn-social" href="mailto:stoneyey99@gmail.com" aria-label="Email" title="Email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+    <a class="btn-social" href="https://www.linkedin.com/in/stoneye" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+    <a class="btn-social" href="https://arxiv.org/abs/2609.04516" aria-label="Paper on arXiv" title="Paper on arXiv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></a>
+    <a class="btn-social" href="https://soundcloud.com/user-438668836" aria-label="Music on SoundCloud" title="Music on SoundCloud"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></a>
+    </div>
+    <p class="copyright">© 2026 Stone Ye</p>
+  </footer>
+</body>
+</html>

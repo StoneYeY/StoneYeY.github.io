@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Visitor features: a null result, then a redesign | Stone Ye</title>
+  <meta name="description" content="Paired ablations, a placebo arm, and features that vary across candidates.">
+  <meta name="author" content="Stone Ye">
+  <meta property="og:title" content="Visitor features: a null result, then a redesign | Stone Ye">
+  <meta property="og:description" content="Paired ablations, a placebo arm, and features that vary across candidates.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://stoneyey.github.io/source/images/og.png">
+  <meta property="og:url" content="https://stoneyey.github.io/project-visitor-features.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://stoneyey.github.io/project-visitor-features.html">
+  <link rel="icon" href="source/favicon/guitar.png">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=Crimson+Text:400,600|Open+Sans:300,400,600,800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="source/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar navbar-light px-1 py-3 my-3 mb-sm-5 site-nav" aria-label="Main">
+    <a class="navbar-brand" href="index.html">Stone Ye</a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item active"><a class="nav-link" href="index.html">Projects</a></li>
+      <li class="nav-item"><a class="nav-link" href="timeline.html">Timeline</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <div class="row">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5">
+        <div class="hovereffect project-cover"><div class="cover cover--icon" style="background-image:linear-gradient(135deg, #fdf0dc, #f8dcc0)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div></div>
+      </div>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5">
+        <p class="kicker">Spangle.ai · Ranking</p>
+        <h1>Visitor features: a null result, then a redesign</h1>
+        <p class="project-lede">Added returning-visitor signals to the ranker, showed with paired ablations that the first design added nothing, found why, and replaced it.</p>
+        <p class="project-meta">Oct – Dec 2026 · design, features, daily state job and ablations were mine</p>
+      </div>
+    </div>
+    <div class="row">
+      <aside class="col-lg-4 col-12 pt-3 px-4 pr-lg-5" aria-label="Results">
+        <ul class="results">
+          <li><b>−0.06 pts</b><span>Paired difference in hit@10 for the first design (interval −0.21 to +0.10 points). Nothing.</span></li>
+          <li><b>+1.8 pts</b><span>Hit@10 for returning visitors with visitor-by-candidate features: 14.16% against 12.33% for the deployed model (interval 1.29 to 2.35 points).</span></li>
+          <li><b>+4.0 pts</b><span>Hit@10 for the targeted visitor segment, from adding those visitors' earlier products as candidates, capped at two cards, with no retraining (interval 3.2 to 4.7 points). Uncapped it was +4.9, but some lists became mostly the visitor's own history.</span></li>
+        </ul>
+        <p class="note"><b>Limit.</b> These are offline replays. A replay counts a return to a product as a hit whether or not the card caused it, so the causal lift needs a live test.</p>
+      </aside>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5">
+        <div class="portfolio-content">
+          <h2>The problem</h2>
+          <p>A returning shopper should not get the same list as a first-time one. The first version described who the visitor was: activity tier, affinity for promotions and new arrivals. It was built end to end, including a daily state job and a cache read in serving. The gate showed no lift.</p>
+          <h2>What I did</h2>
+          <ul>
+            <li>Ran paired ablations: the same holdout requests scored by a model with and without the visitor columns, on two consecutive weeks and more than one brand.</li>
+            <li>Diagnosed the cause. Most visitor columns were constant within a request, and a per-request ranking objective cannot use a feature that does not vary across the candidates it is ordering.</li>
+            <li>Designed a second feature set about the visitor's relation to each candidate: viewed, added or bought this product before, and its price against the visitor's basket. Every value is computed as of a day cut before the request, with a parity test between training and serving.</li>
+            <li>Went one step earlier in the funnel and added a returning visitor's own earlier products as candidates, capped at two cards per list so a list cannot fill with someone's own history.</li>
+            <li>Tested ad campaign as a ranking feature against a placebo with the campaign shuffled within each entry product. The effect was the size of the placebo, so it was not built.</li>
+          </ul>
+          <h2>What I learned</h2>
+          <p>A feature that is the same for every candidate in a request cannot change a ranking, however sensible it sounds. Run the paired ablation before building the serving side, and keep a placebo arm so a null result is believable.</p>
+          <p class="hashtags"><b>#Python #XGBoost #Redis #AWS SageMaker #Parquet</b></p>
+        </div>
+      </div>
+    </div>
+    <nav class="project-nav" aria-label="More projects">
+      <a href="project-hidden-loss.html" rel="prev"><span class="dir">← Previous</span>The offline metric that hid an 18-point loss</a>
+      <a class="all" href="index.html">All projects</a>
+      <a href="project-one-card.html" rel="next"><span class="dir">Next →</span>Candidates, and one card per product</a>
+    </nav>
+  </main>
+  <footer class="site-foot">
+    <div class="row d-flex justify-content-center social">
+    <a class="btn-social" href="mailto:stoneyey99@gmail.com" aria-label="Email" title="Email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+    <a class="btn-social" href="https://www.linkedin.com/in/stoneye" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+    <a class="btn-social" href="https://arxiv.org/abs/2609.04516" aria-label="Paper on arXiv" title="Paper on arXiv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></a>
+    <a class="btn-social" href="https://soundcloud.com/user-438668836" aria-label="Music on SoundCloud" title="Music on SoundCloud"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></a>
+    </div>
+    <p class="copyright">© 2026 Stone Ye</p>
+  </footer>
+</body>
+</html>

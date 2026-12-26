@@ -2,190 +2,149 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Timeline | Stone Ye</title>
-  <meta name="description" content="Stone Ye's experience as a timeline: Spangle.ai, Interactive Brokers, MilesAhead.ai, TRS, Carnegie Mellon and BUPT.">
+  <meta name="description" content="Two degrees and four jobs, from telecom engineering to production ML.">
+  <meta name="author" content="Stone Ye">
   <meta property="og:title" content="Timeline | Stone Ye">
-  <meta property="og:description" content="Six chapters: study, backend engineering, music generation and production ML.">
-  <meta property="og:image" content="https://stoneyey.github.io/assets/og.png">
-  <meta property="og:url" content="https://stoneyey.github.io/timeline.html">
-  <link rel="canonical" href="https://stoneyey.github.io/timeline.html">
+  <meta property="og:description" content="Two degrees and four jobs, from telecom engineering to production ML.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://stoneyey.github.io/source/images/og.png">
+  <meta property="og:url" content="https://stoneyey.github.io/timeline.html">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sy-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="canonical" href="https://stoneyey.github.io/timeline.html">
+  <link rel="icon" href="source/favicon/guitar.png">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=Crimson+Text:400,600|Open+Sans:300,400,600,800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="source/css/styles.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap site-header">
-    <a class="brand" href="index.html" aria-label="Stone Ye, home">
-      <svg viewBox="0 0 24 27" aria-hidden="true"><path class="pick" d="M12 26.5C7 20 1 14.5 1 8.2 1 3.4 5.6.5 12 .5s11 2.9 11 7.7c0 6.3-6 11.8-11 18.3z"/><text class="pick-letter" x="12" y="13.6" text-anchor="middle">S</text></svg>
-      Stone Ye
-    </a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="timeline.html" aria-current="page">Timeline</a>
-      <a href="projects.html">Projects</a>
-      <a href="about.html">About</a>
-    </nav>
-    <div class="controls">
-      <button class="ctl" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
-        <span class="ctl-text">Light</span>
-      </button>
-    </div>
-  </header>
-
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar navbar-light px-1 py-3 my-3 mb-sm-5 site-nav" aria-label="Main">
+    <a class="navbar-brand" href="index.html">Stone Ye</a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="index.html">Projects</a></li>
+      <li class="nav-item active"><a class="nav-link" href="timeline.html" aria-current="page">Timeline</a></li>
+    </ul>
+  </nav>
   <main id="main">
-    <section class="wrap page-head">
-      <p class="label">Timeline</p>
-      <h1>Six chapters</h1>
-      <p class="lede">Two degrees and four jobs, from telecom engineering to production ML. Each chapter has its own line in the chart.</p>
-    </section>
-
-    <section class="wrap" aria-label="Timeline chart">
-      <div class="score-wrap" tabindex="0" role="group" aria-label="Timeline chart, scrolls sideways on small screens">
-        <svg class="score" id="score"></svg>
+    <header class="intro">
+      <h1>Timeline</h1>
+      <p>Two degrees and four jobs, from telecom engineering to production ML. Most recent first.</p>
+    </header>
+    <section class="row chapter" id="spangle">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5 chapter-when">
+        <p class="when">Sep 2026 – present</p>
+        <p class="where">New York, NY · Work</p>
       </div>
-      <div class="score-legend">
-        <span class="key"><i class="study"></i>Study</span>
-        <span class="key"><i></i>Work</span>
-        <span class="key"><i class="now"></i>Current</span>
-        <span class="key">Select a bar to jump to that chapter.</span>
-        <span class="key scroll-cue">Scroll sideways for earlier years.</span>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5 chapter-body">
+        <h2>Spangle.ai</h2>
+        <p class="role">AI &amp; ML Engineer</p>
+        <div class="portfolio-content">
+          <ul>
+            <li>Rebuilt how recommendation rankers are trained and judged. Training rows and the release gate now come from replaying the serving code on logged sessions. Replay-trained rankers have gone to production for several retail brands, each behind a weekly retrain and a release gate.</li>
+            <li>Replayed a newly trained ranker through the real service before launch and found it would have cut add-to-cart hit rate in the served list from 25.2% to 7.0%, while its own test NDCG@10 read 0.565. It did not ship, and the finding became evidence for the training redesign.</li>
+            <li>Fine-tuned Qwen and DeepSeek models with LoRA for conversational search parsing on 4,154 teacher-labeled rows. The 27B student ties its frontier teacher on an independent 238-turn holdout (0.761 exact parse each). In a load test on one H100 with FP8 under vLLM it reached 4.28 turns per second. It has not served live traffic.</li>
+            <li>Onboarded viewed-together candidates brand by brand, and wrote the serving rules that decide which version of a product a shopper sees: size twins, colorways, sold-out items.</li>
+            <li>Added endpoint alarms, found and fixed a race in an artifact copy job, and serialized the catalog update trigger.</li>
+            <li>90 pull requests merged in the first three months. My rule is a failing test first, and a dev rollout before production.</li>
+          </ul>
+          <p class="hashtags"><b>#Python #PyTorch #XGBoost #FAISS #LoRA #vLLM #AWS SageMaker #BigQuery</b></p>
+          <p><a href="index.html">Read the case studies</a></p>
+        </div>
       </div>
-      <script type="application/json" id="score-data">
-      {
-        "label": "Timeline from 2017 to today. Beijing University of Posts and Telecommunications 2017 to 2021, Carnegie Mellon 2022 to 2025, TRS 2022 to 2024, MilesAhead.ai 2025 to 2026, Interactive Brokers 2026, Spangle.ai from September 2026.",
-        "from": 2017, "to": 2028,
-        "notes": [
-          {"id": "bupt", "string": 1, "kind": "study", "label": "BUPT · B.S.", "span": "Aug 2017 to May 2021", "start": "2017-08", "end": "2021-05"},
-          {"id": "cmu", "string": 2, "kind": "study", "label": "Carnegie Mellon · M.S.", "span": "Jan 2022 to Dec 2025", "start": "2022-01", "end": "2025-12"},
-          {"id": "trs", "string": 3, "kind": "work", "label": "TRS", "span": "Oct 2022 to Dec 2024", "start": "2022-10", "end": "2024-12"},
-          {"id": "milesahead", "string": 4, "kind": "work", "label": "MilesAhead.ai", "span": "Jan 2025 to Mar 2026", "start": "2025-01", "end": "2026-03"},
-          {"id": "ibkr", "string": 5, "kind": "work", "label": "Interactive Brokers", "span": "Mar 2026 to Aug 2026", "start": "2026-03", "end": "2026-08"},
-          {"id": "spangle", "string": 6, "kind": "work", "label": "Spangle.ai", "span": "Sep 2026 to present", "start": "2026-09", "end": "present"}
-        ]
-      }
-      </script>
     </section>
-
-    <section class="wrap section" aria-label="Chapters">
-      <ol class="chapters" reversed>
-        <li class="chapter" id="spangle">
-          <div class="chapter-when">
-            <span class="label">Sep 2026 – present</span>
-            <span class="muted">New York, NY</span>
-          </div>
-          <div>
-            <h2 class="chapter-title">Spangle.ai</h2>
-            <p class="role">AI &amp; ML Engineer</p>
-            <ul class="bullets">
-              <li>Rebuilt how recommendation rankers are trained and judged. Training rows and the release gate now come from replaying the serving code on logged sessions. Replay-trained rankers have gone to production for several retail brands, each behind a weekly retrain and a release gate.</li>
-              <li>Replayed a newly trained ranker through the real service before launch and found it would have cut add-to-cart hit rate in the served list from 25.2% to 7.0%, while its own test NDCG@10 read 0.565. It did not ship, and the finding became evidence for the training redesign.</li>
-              <li>Fine-tuned Qwen and DeepSeek models with LoRA for conversational search parsing on 4,154 teacher-labeled rows. The 27B student ties its frontier teacher on an independent 238-turn holdout (0.761 exact parse each). In a load test on one H100 with FP8 under vLLM it reached 4.28 turns per second. It has not served live traffic.</li>
-              <li>Onboarded viewed-together candidates brand by brand, and wrote the serving rules that decide which version of a product a shopper sees: size twins, colorways, sold-out items.</li>
-              <li>Added endpoint alarms, found and fixed a race in an artifact copy job, and serialized the catalog update trigger.</li>
-              <li>90 pull requests merged in the first three months. My rule is a failing test first, and a dev rollout before production.</li>
-            </ul>
-            <ul class="tags"><li>Python</li><li>PyTorch</li><li>XGBoost</li><li>FAISS</li><li>LoRA</li><li>vLLM</li><li>AWS SageMaker</li><li>BigQuery</li></ul>
-            <p style="margin-top:1rem"><a href="projects.html">Read the case studies</a></p>
-          </div>
-        </li>
-
-        <li class="chapter" id="ibkr">
-          <div class="chapter-when">
-            <span class="label">Mar 2026 – Aug 2026</span>
-            <span class="muted">Greenwich, CT</span>
-          </div>
-          <div>
-            <h2 class="chapter-title">Interactive Brokers Group</h2>
-            <p class="role">Software Engineer III</p>
-            <ul class="bullets">
-              <li>Replaced polling that generated 1–2M database queries a day with event-driven queue processing, for a workflow of roughly 10K daily transactions.</li>
-              <li>Modernized Spring Boot and JBoss margin and capital services on systems supporting 2M+ accounts, and integrated cashiering operations with clearing and settlement systems.</li>
-              <li>Integrated LLM-based financial-document parsing with cross-field validation and regulatory-schema checks. Its structured output feeds account-freeze and withdrawal workflows.</li>
-            </ul>
-            <ul class="tags"><li>Java</li><li>Spring Boot</li><li>JBoss</li><li>Event-driven queues</li><li>SQL</li></ul>
-          </div>
-        </li>
-
-        <li class="chapter" id="milesahead">
-          <div class="chapter-when">
-            <span class="label">Jan 2025 – Mar 2026</span>
-            <span class="muted">Pittsburgh, PA</span>
-          </div>
-          <div>
-            <h2 class="chapter-title">MilesAhead.ai</h2>
-            <p class="role">Machine Learning Engineer, music generation</p>
-            <ul class="bullets">
-              <li>Fine-tuned Stable Diffusion on spectrograms for text-to-audio. One clip generates in under five seconds.</li>
-              <li>Built a GPU-accelerated data pipeline for 100K+ Free Music Archive tracks, with 10× compression and about 1K samples a minute through batched codec processing. Containerized the services for integration.</li>
-              <li>Conditioned generation on symbolic music embeddings and MERT audio encoders to hold melody and harmony, and cut conditioned-generation latency by 40%.</li>
-            </ul>
-            <ul class="tags"><li>PyTorch</li><li>Stable Diffusion</li><li>MERT</li><li>Docker</li><li>GPU pipelines</li></ul>
-          </div>
-        </li>
-
-        <li class="chapter" id="trs">
-          <div class="chapter-when">
-            <span class="label">Oct 2022 – Dec 2024</span>
-            <span class="muted">Hybrid</span>
-          </div>
-          <div>
-            <h2 class="chapter-title">TRS Information Technology</h2>
-            <p class="role">Software Engineer II</p>
-            <ul class="bullets">
-              <li>Standardized API schemas and built reusable Spring Boot services for the platform's ML workflows.</li>
-              <li>Wrote Selenium and JUnit regression suites, API validation and performance benchmarks for a React and Spring Boot platform.</li>
-            </ul>
-            <ul class="tags"><li>Java</li><li>Spring Boot</li><li>React</li><li>Selenium</li><li>JUnit</li></ul>
-          </div>
-        </li>
-
-        <li class="chapter" id="cmu">
-          <div class="chapter-when">
-            <span class="label">Jan 2022 – Dec 2025</span>
-            <span class="muted">Pittsburgh, PA</span>
-          </div>
-          <div>
-            <h2 class="chapter-title">Carnegie Mellon University</h2>
-            <p class="role">M.S., Electrical and Computer Engineering (AI &amp; ML) · GPA 3.8/4.0</p>
-            <ul class="bullets">
-              <li>First-author paper, <a href="https://arxiv.org/abs/2609.04516">Pitch-class Steering for Diffusion-based Music Generation via Latent-space Probes</a>, accepted at IEEE MLSP 2026. <a href="projects.html#pitch-steering">How it works</a>.</li>
-            </ul>
-          </div>
-        </li>
-
-        <li class="chapter" id="bupt">
-          <div class="chapter-when">
-            <span class="label">Aug 2017 – May 2021</span>
-            <span class="muted">Beijing, China</span>
-          </div>
-          <div>
-            <h2 class="chapter-title">Beijing University of Posts and Telecommunications</h2>
-            <p class="role">B.S., Telecommunications Engineering with Management · GPA 3.8/4.0</p>
-          </div>
-        </li>
-      </ol>
+    <section class="row chapter" id="ibkr">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5 chapter-when">
+        <p class="when">Mar 2026 – Aug 2026</p>
+        <p class="where">Greenwich, CT · Work</p>
+      </div>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5 chapter-body">
+        <h2>Interactive Brokers Group</h2>
+        <p class="role">Software Engineer III</p>
+        <div class="portfolio-content">
+          <ul>
+            <li>Replaced polling that generated 1–2M database queries a day with event-driven queue processing, for a workflow of roughly 10K daily transactions.</li>
+            <li>Modernized Spring Boot and JBoss margin and capital services on systems supporting 2M+ accounts, and integrated cashiering operations with clearing and settlement systems.</li>
+            <li>Integrated LLM-based financial-document parsing with cross-field validation and regulatory-schema checks. Its structured output feeds account-freeze and withdrawal workflows.</li>
+          </ul>
+          <p class="hashtags"><b>#Java #Spring Boot #JBoss #Event-driven queues #SQL</b></p>
+        </div>
+      </div>
+    </section>
+    <section class="row chapter" id="milesahead">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5 chapter-when">
+        <p class="when">Jan 2025 – Mar 2026</p>
+        <p class="where">Pittsburgh, PA · Work</p>
+      </div>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5 chapter-body">
+        <h2>MilesAhead.ai</h2>
+        <p class="role">Machine Learning Engineer, music generation</p>
+        <div class="portfolio-content">
+          <ul>
+            <li>Fine-tuned Stable Diffusion on spectrograms for text-to-audio. One clip generates in under five seconds.</li>
+            <li>Built a GPU-accelerated data pipeline for 100K+ Free Music Archive tracks, with 10× compression and about 1K samples a minute through batched codec processing. Containerized the services for integration.</li>
+            <li>Conditioned generation on symbolic music embeddings and MERT audio encoders to hold melody and harmony, and cut conditioned-generation latency by 40%.</li>
+          </ul>
+          <p class="hashtags"><b>#PyTorch #Stable Diffusion #MERT #Docker #GPU pipelines</b></p>
+        </div>
+      </div>
+    </section>
+    <section class="row chapter" id="trs">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5 chapter-when">
+        <p class="when">Oct 2022 – Dec 2024</p>
+        <p class="where">Hybrid · Work</p>
+      </div>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5 chapter-body">
+        <h2>TRS Information Technology</h2>
+        <p class="role">Software Engineer II</p>
+        <div class="portfolio-content">
+          <ul>
+            <li>Standardized API schemas and built reusable Spring Boot services for the platform's ML workflows.</li>
+            <li>Wrote Selenium and JUnit regression suites, API validation and performance benchmarks for a React and Spring Boot platform.</li>
+          </ul>
+          <p class="hashtags"><b>#Java #Spring Boot #React #Selenium #JUnit</b></p>
+        </div>
+      </div>
+    </section>
+    <section class="row chapter" id="cmu">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5 chapter-when">
+        <p class="when">Jan 2022 – Dec 2025</p>
+        <p class="where">Pittsburgh, PA · Study</p>
+      </div>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5 chapter-body">
+        <h2>Carnegie Mellon University</h2>
+        <p class="role">M.S., Electrical and Computer Engineering (AI &amp; ML) · GPA 3.8/4.0</p>
+        <div class="portfolio-content">
+          <ul>
+            <li>First-author paper, <a href="https://arxiv.org/abs/2609.04516">Pitch-class Steering for Diffusion-based Music Generation via Latent-space Probes</a>, accepted at IEEE MLSP 2026. <a href="projects.html#pitch-steering">How it works</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="row chapter" id="bupt">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5 chapter-when">
+        <p class="when">Aug 2017 – May 2021</p>
+        <p class="where">Beijing, China · Study</p>
+      </div>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5 chapter-body">
+        <h2>Beijing University of Posts and Telecommunications</h2>
+        <p class="role">B.S., Telecommunications Engineering with Management · GPA 3.8/4.0</p>
+        <div class="portfolio-content">
+        </div>
+      </div>
     </section>
   </main>
-
-  <footer class="wrap site-footer">
-    <div class="footer-grid">
-      <p><a class="with-icon" href="mailto:stoneyey99@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>stoneyey99@gmail.com</a></p>
-      <ul class="footer-links">
-        <li><a href="https://www.linkedin.com/in/stoneye">LinkedIn</a></li>
-        <li><a href="https://arxiv.org/abs/2609.04516">Paper on arXiv</a></li>
-        <li><a href="about.html#contact">Contact</a></li>
-      </ul>
-      <p class="muted">© <span id="year">2026</span> Stone Ye</p>
+  <footer class="site-foot">
+    <div class="row d-flex justify-content-center social">
+    <a class="btn-social" href="mailto:stoneyey99@gmail.com" aria-label="Email" title="Email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+    <a class="btn-social" href="https://www.linkedin.com/in/stoneye" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+    <a class="btn-social" href="https://arxiv.org/abs/2609.04516" aria-label="Paper on arXiv" title="Paper on arXiv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></a>
+    <a class="btn-social" href="https://soundcloud.com/user-438668836" aria-label="Music on SoundCloud" title="Music on SoundCloud"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></a>
     </div>
+    <p class="copyright">© 2026 Stone Ye</p>
   </footer>
-  <script src="assets/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Steering a music model toward a melody | Stone Ye</title>
+  <meta name="description" content="First-author paper accepted at IEEE MLSP 2026.">
+  <meta name="author" content="Stone Ye">
+  <meta property="og:title" content="Steering a music model toward a melody | Stone Ye">
+  <meta property="og:description" content="First-author paper accepted at IEEE MLSP 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://stoneyey.github.io/source/images/og.png">
+  <meta property="og:url" content="https://stoneyey.github.io/project-pitch-steering.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://stoneyey.github.io/project-pitch-steering.html">
+  <link rel="icon" href="source/favicon/guitar.png">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=Crimson+Text:400,600|Open+Sans:300,400,600,800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="source/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar navbar-light px-1 py-3 my-3 mb-sm-5 site-nav" aria-label="Main">
+    <a class="navbar-brand" href="index.html">Stone Ye</a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item active"><a class="nav-link" href="index.html">Projects</a></li>
+      <li class="nav-item"><a class="nav-link" href="timeline.html">Timeline</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <div class="row">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5">
+        <div class="hovereffect project-cover"><img class="cover" src="source/images/cover-waveform.jpg" alt=""></div>
+      </div>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5">
+        <p class="kicker">IEEE MLSP 2026 · Research</p>
+        <h1>Steering a music model toward a melody</h1>
+        <p class="project-lede">A small probe reads pitch classes out of Stable Audio Open's latent space, then works as a loss at inference time to push generation toward the notes you specify. The model is not retrained.</p>
+        <p class="project-meta">First author of three · accepted at IEEE MLSP 2026 · <a href="https://arxiv.org/abs/2609.04516">arXiv 2609.04516</a></p>
+      </div>
+    </div>
+    <div class="row">
+      <aside class="col-lg-4 col-12 pt-3 px-4 pr-lg-5" aria-label="Results">
+        <ul class="results">
+          <li><b>2.4×</b><span>Melodic coherence, the share of voiced frames whose pitch class matches the target: 0.112 unguided, 0.274 at the best guidance scale (p &lt; 5e-4, n = 27).</span></li>
+          <li><b>0.66</b><span>Probe micro-F1 on held-out clips, falling only to 0.58 at the highest noise level tested.</span></li>
+          <li><b>No quality cost</b><span>CLAP 0.274 unguided, 0.279 guided (p = 0.75). FAD 267.7 unguided, 260.4 guided.</span></li>
+        </ul>
+      </aside>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5">
+        <div class="portfolio-content">
+          <h2>The problem</h2>
+          <p>Text-to-music models take a prompt such as "a piano piece in C major" but give you no way to say which notes to play. Most control research targets autoregressive models. Diffusion models were less explored, and retraining a large model or adding conditioning to it is expensive.</p>
+          <h2>What we did</h2>
+          <ul>
+            <li>Trained a two-layer 1D convolutional probe, about 125k parameters, on the model's 64-channel latent to predict the 12 pitch classes per frame. Data: 5-second piano clips with aligned MIDI from MAESTRO, split by file.</li>
+            <li>Added Gaussian-noise augmentation so the probe still works on partially denoised latents.</li>
+            <li>At inference, kept the probe frozen and used it as a differentiable loss against a target pitch-class schedule built from MIDI notes and tempo. The gradient with respect to the latent is applied as a normalized, clamped update.</li>
+            <li>Started guidance only after the first 40% of the denoising steps. Early latents are mostly noise and the probe is unreliable there.</li>
+            <li>Evaluated on 27 paired trials with a shuffled-target control, and checked prompt adherence (CLAP) and audio quality (FAD) to see whether steering cost anything.</li>
+          </ul>
+          <h2>What I learned</h2>
+          <p>A probe that is only moderately accurate was still enough to steer generation. What mattered was when to intervene: guiding from the first step worked worse than letting the model set coarse structure first. The scope is narrow, and the paper says so: one model, pitch class only, simple melodies, piano prompts.</p>
+          <p class="hashtags"><b>#PyTorch #Stable Audio Open #Latent diffusion #MAESTRO #CLAP #FAD</b></p>
+        </div>
+      </div>
+    </div>
+    <nav class="project-nav" aria-label="More projects">
+      <a href="project-reliability.html" rel="prev"><span class="dir">← Previous</span>Failures that announce themselves</a>
+      <a class="all" href="index.html">All projects</a>
+      <a href="project-music-generation.html" rel="next"><span class="dir">Next →</span>Text-to-audio in under five seconds</a>
+    </nav>
+  </main>
+  <footer class="site-foot">
+    <div class="row d-flex justify-content-center social">
+    <a class="btn-social" href="mailto:stoneyey99@gmail.com" aria-label="Email" title="Email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+    <a class="btn-social" href="https://www.linkedin.com/in/stoneye" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+    <a class="btn-social" href="https://arxiv.org/abs/2609.04516" aria-label="Paper on arXiv" title="Paper on arXiv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></a>
+    <a class="btn-social" href="https://soundcloud.com/user-438668836" aria-label="Music on SoundCloud" title="Music on SoundCloud"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></a>
+    </div>
+    <p class="copyright">© 2026 Stone Ye</p>
+  </footer>
+</body>
+</html>

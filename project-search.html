@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Search a merchandiser can steer | Stone Ye</title>
+  <meta name="description" content="Sale intent, exact-term pins, and a positional join in hybrid retrieval.">
+  <meta name="author" content="Stone Ye">
+  <meta property="og:title" content="Search a merchandiser can steer | Stone Ye">
+  <meta property="og:description" content="Sale intent, exact-term pins, and a positional join in hybrid retrieval.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://stoneyey.github.io/source/images/og.png">
+  <meta property="og:url" content="https://stoneyey.github.io/project-search.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://stoneyey.github.io/project-search.html">
+  <link rel="icon" href="source/favicon/guitar.png">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=Crimson+Text:400,600|Open+Sans:300,400,600,800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="source/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar navbar-light px-1 py-3 my-3 mb-sm-5 site-nav" aria-label="Main">
+    <a class="navbar-brand" href="index.html">Stone Ye</a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item active"><a class="nav-link" href="index.html">Projects</a></li>
+      <li class="nav-item"><a class="nav-link" href="timeline.html">Timeline</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <div class="row">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5">
+        <div class="hovereffect project-cover"><div class="cover cover--icon" style="background-image:linear-gradient(135deg, #e8e2f8, #cfdcf6)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div></div>
+      </div>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5">
+        <p class="kicker">Spangle.ai · Search</p>
+        <h1>Search a merchandiser can steer</h1>
+        <p class="project-lede">Sale intent and exact-term pins for a retail search, each verified so that nothing else moves, plus an alignment fix in hybrid retrieval.</p>
+        <p class="project-meta">Oct – Dec 2026 · the pieces described here were mine; other ranking work on the same search was a teammate's</p>
+      </div>
+    </div>
+    <div class="row">
+      <aside class="col-lg-4 col-12 pt-3 px-4 pr-lg-5" aria-label="Results">
+        <ul class="results">
+          <li><b>3 of 8 → all</b><span>Results on sale for a "sale" search, before and after, checked on the live endpoint.</span></li>
+          <li><b>699 of 699</b><span>Real queries unchanged with the new code and the old config. The change is invisible until switched on.</span></li>
+          <li><b>22.3% → 0.1%</b><span>Share of top-10 results at the fusion stage that were not true nearest neighbors, on one catalog, before and after the alignment fix.</span></li>
+        </ul>
+        <p class="note"><b>Limit.</b> These are relevance and ordering checks. No conversion effect was measured. A replay on real requests showed the alignment fix restored correctness and did not change hit rate.</p>
+      </aside>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5">
+        <div class="portfolio-content">
+          <h2>The problem</h2>
+          <p>The search stack fuses dense image-text embeddings with a sparse text ranking. It had no concept of a sale: a shopper typing "sale" got the whole catalog back, with 3 of the first 8 results marked down. The merchandising team also wanted things embeddings cannot know, such as which specific products should open a category search.</p>
+          <h2>What I did</h2>
+          <ul>
+            <li>Added an opt-in sale-intent step: a query carrying a sale word is searched without it, then filtered to on-sale products.</li>
+            <li>Verified with a three-way comparison on 699 real queries: old code, new code with config off, new code with config on. Config off was identical on 699 of 699. Config on changed only the 23 sale queries.</li>
+            <li>Built query pins: a reviewed list of exact terms, each with products resolved at start-up to an in-stock variant. Applied last, only on plain search, never when a filter is present. Later extended to pin a specific color.</li>
+            <li>Found a positional join in the fusion step: it read a row number in the text matrix and a position in the vector index as the same id, so the two could drift apart when a catalog was updated incrementally. Fixed it at load time by joining on product id, which healed stored files without a retrain.</li>
+          </ul>
+          <h2>What I learned</h2>
+          <p>A step that steps aside by design needs its own check. The sale step depended on an input field that can disappear, so I re-keyed it to a flag the service writes itself. "The feature is still on" is something to check after launch.</p>
+          <p>Two files with the same rows in a different order pass every count check. I now look for positional joins wherever two artifacts are built by different steps.</p>
+          <p class="hashtags"><b>#Python #CLIP embeddings #FAISS #TF-IDF #Flask #pytest</b></p>
+        </div>
+      </div>
+    </div>
+    <nav class="project-nav" aria-label="More projects">
+      <a href="project-one-card.html" rel="prev"><span class="dir">← Previous</span>Candidates, and one card per product</a>
+      <a class="all" href="index.html">All projects</a>
+      <a href="project-reliability.html" rel="next"><span class="dir">Next →</span>Failures that announce themselves</a>
+    </nav>
+  </main>
+  <footer class="site-foot">
+    <div class="row d-flex justify-content-center social">
+    <a class="btn-social" href="mailto:stoneyey99@gmail.com" aria-label="Email" title="Email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+    <a class="btn-social" href="https://www.linkedin.com/in/stoneye" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+    <a class="btn-social" href="https://arxiv.org/abs/2609.04516" aria-label="Paper on arXiv" title="Paper on arXiv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></a>
+    <a class="btn-social" href="https://soundcloud.com/user-438668836" aria-label="Music on SoundCloud" title="Music on SoundCloud"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></a>
+    </div>
+    <p class="copyright">© 2026 Stone Ye</p>
+  </footer>
+</body>
+</html>

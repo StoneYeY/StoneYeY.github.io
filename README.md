@@ -1,25 +1,26 @@
 # Stone Ye: personal site
 
-Static site for GitHub Pages. No build step: plain HTML, one stylesheet, one script.
+Static site for GitHub Pages. No build step and no script: plain HTML and one stylesheet. The layout follows my earlier site's template (Bootstrap grid, Open Sans with Crimson Text headings, a grid of rounded cards).
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: intro, selected work, numbers |
-| `timeline.html` | Experience timeline. The chart reads the JSON block `#score-data` in the page |
-| `projects.html` | Case studies (Side A = Spangle.ai, Side B = earlier) |
-| `about.html` | Bio, how I work, skills, education, contact |
-| `assets/site.css` | All styles. Colors and fonts are the tokens at the top |
-| `assets/site.js` | Theme toggle, timeline chart, pitch-class wheel |
+| `index.html` | Projects: the card grid. This is the home page |
+| `project-<name>.html` | One page per project |
+| `timeline.html` | Experience and education, most recent first |
+| `about.html` | Bio, how I work, tools, education, contact |
+| `projects.html` | Redirect to `index.html` (an address the site used before) |
+| `source/css/styles.css` | All styles |
+| `source/images/`, `source/favicon/` | Photos, card covers, link-preview image, tab icon |
 
 ## Editing
 
-- New job or degree: add a `<li class="chapter">` in `timeline.html` and a line in `#score-data` (`start` / `end` as `YYYY-MM`, `end: "present"` for the current one).
-- New project: add an `<article class="case" id="...">` in `projects.html` and a row in the index list at the top of that page.
-- The header and footer are repeated in each page; change all four when the navigation changes.
+- New project: copy a `project-<name>.html`, add a card for it in `index.html`, and update the previous / next links at the bottom of its neighbors.
+- New job or degree: add a `<section class="row chapter">` at the top of `timeline.html`.
+- The header and footer are repeated in every page; change all of them when the navigation changes.
 
 ## Address
 
-The pages carry absolute link-preview and canonical URLs for `https://stoneyey.github.io/`. If the site is published anywhere else, replace that address in the `<head>` of the four pages. `404.html` uses root-absolute paths, which is right for a user site (`<user>.github.io`) and wrong for a project site.
+The pages carry absolute link-preview and canonical URLs for `https://stoneyey.github.io/`. If the site is published anywhere else, replace that address in each page's `<head>`. `404.html` uses root-absolute paths, which is right for a user site (`<user>.github.io`) and wrong for a project site.
 
 ## Preview
 
