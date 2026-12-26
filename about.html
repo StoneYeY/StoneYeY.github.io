@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Stone Ye</title>
+  <meta name="description" content="About Stone (Yushi) Ye: an AI and ML engineer in New York who plays guitar, how he works, the tools he uses, and how to reach him.">
+  <meta property="og:title" content="About | Stone Ye">
+  <meta property="og:description" content="An AI and ML engineer who plays guitar. How I work, what I use, and how to reach me.">
+  <meta property="og:image" content="https://stoneyey.github.io/assets/og.png">
+  <meta property="og:url" content="https://stoneyey.github.io/about.html">
+  <link rel="canonical" href="https://stoneyey.github.io/about.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sy-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap site-header">
+    <a class="brand" href="index.html" aria-label="Stone Ye, home">
+      <svg viewBox="0 0 24 27" aria-hidden="true"><path class="pick" d="M12 26.5C7 20 1 14.5 1 8.2 1 3.4 5.6.5 12 .5s11 2.9 11 7.7c0 6.3-6 11.8-11 18.3z"/><text class="pick-letter" x="12" y="13.6" text-anchor="middle">S</text></svg>
+      Stone Ye
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+    <div class="controls">
+      <button class="ctl" id="sound-toggle" type="button" aria-pressed="false" aria-label="Sound">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6v4h2.5L8 13V3L4.5 6z"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9"/></svg>
+        <span class="ctl-text">Sound off</span>
+      </button>
+      <button class="ctl" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+        <span class="ctl-text">Light</span>
+      </button>
+    </div>
+  </header>
+  <div class="strings strings--strip"><canvas aria-hidden="true"></canvas></div>
+
+  <main id="main">
+    <section class="wrap page-head page-head--portrait">
+      <div>
+        <p class="label">About</p>
+        <h1>Liner notes</h1>
+        <p class="lede">I am Stone (Yushi) Ye, an AI and ML engineer in New York. I work on recommendation ranking, search and LLM fine-tuning at Spangle.ai, and I play guitar.</p>
+      </div>
+      <figure class="portrait">
+        <img src="assets/stone-ye.jpg" width="720" height="900" alt="Stone Ye, wearing round glasses and a cream T-shirt." decoding="async">
+      </figure>
+    </section>
+
+    <section class="wrap section">
+      <div class="two-col">
+        <h2>The short version</h2>
+        <div class="prose">
+          <p>I studied telecommunications engineering in Beijing and then electrical and computer engineering at Carnegie Mellon, with a focus on AI and ML. Alongside my studies I wrote backend services on Spring Boot platforms at TRS, and after graduating I worked on margin, capital and cashiering systems at Interactive Brokers.</p>
+          <p>The ML side started with sound. At MilesAhead.ai I worked on music generation, and my first-author paper on steering a diffusion model toward a target melody was accepted at IEEE MLSP 2026.</p>
+          <p>Since September 2026 I have been at Spangle.ai, where I work on recommendation ranking and a good part of the serving stack behind it: training data, release gates, rollouts, alarms. I also fine-tune and evaluate open-weight LLMs for conversational search.</p>
+          <p><a href="timeline.html">See the full timeline</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="two-col">
+        <h2>Guitar, and why it matters here</h2>
+        <div class="prose">
+          <p>I play guitar and the dizi, a Chinese bamboo flute, and I have played club gigs with jazz, funk, hip-hop and rock musicians. I also record and mix.</p>
+          <p>Most of my early technical work followed the same interest: a reverb plugin in C++, a pitch detector, a query-by-humming system, then models that generate music. The paper is the point where the two met. It asks whether a musician can tell a diffusion model which notes to play.</p>
+          <p>The strings at the top of each page are a small Karplus-Strong synthesizer built for this site. Turn sound on, pick a chord on the home page, and strum.</p>
+                  </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="two-col">
+        <h2>How I work</h2>
+        <div class="prose">
+          <p><strong>Measure before building.</strong> Before a design, I read the logs to learn what production sends. A gate that replays a request the page never makes measures nothing.</p>
+          <p><strong>Judge a model where the user meets it.</strong> I replay candidate models through the real serving code and compare the lists, with a bootstrap interval and, where it helps, a placebo arm.</p>
+          <p><strong>Report the null result.</strong> If the first design adds nothing, or an offline lift does not show up online, I say so with the number. Several of the projects on this site are that.</p>
+          <p><strong>Failing test first, dev before production.</strong> Every fix starts with a test that fails for the right reason. Every rollout goes to a dev environment first, with a rollback prepared, and production gets its own explicit go-ahead.</p>
+          <p><strong>Agents write code; I own the result.</strong> Most of my code is written with coding agents. My part is direction, review and the decision to ship, and I write the gates the agents work under: what to check before a push, when a review loop should stop, and what always needs a human yes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="section-head"><h2>The rig</h2><span class="label">What I use</span></div>
+      <div class="rig">
+        <section>
+          <h3>Languages</h3>
+          <p>Python, Java, C++, SQL, Go, JavaScript, TypeScript, Kotlin</p>
+        </section>
+        <section>
+          <h3>ML and evaluation</h3>
+          <p>PyTorch, XGBoost, LoRA fine-tuning, vLLM, FAISS, Stable Diffusion, scikit-learn, TensorFlow, A/B testing, offline replay evaluation, Weights &amp; Biases</p>
+        </section>
+        <section>
+          <h3>Systems and data</h3>
+          <p>Event-driven architectures, queue-based processing, data pipelines, data validation, Redis, PostgreSQL, MySQL, Elasticsearch, BigQuery</p>
+        </section>
+        <section>
+          <h3>Cloud and backend</h3>
+          <p>AWS (SageMaker, Lambda, EventBridge, CloudWatch, S3), Google Cloud, Docker, Kubernetes, Linux, CI/CD, Spring Boot, REST APIs</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="two-col">
+        <h2>Education</h2>
+        <div>
+          <div class="school">
+            <div><h3 class="school-name">Carnegie Mellon University</h3><p class="muted">M.S., Electrical and Computer Engineering (AI &amp; ML) · GPA 3.8/4.0</p></div>
+            <span class="label">2022 – 2025</span>
+          </div>
+          <div class="school">
+            <div><h3 class="school-name">Beijing University of Posts and Telecommunications</h3><p class="muted">B.S., Telecommunications Engineering with Management · GPA 3.8/4.0</p></div>
+            <span class="label">2017 – 2021</span>
+          </div>
+          <div class="school">
+            <div><h3 class="school-name">Publication</h3><p class="muted"><a href="https://arxiv.org/abs/2609.04516">Pitch-class Steering for Diffusion-based Music Generation via Latent-space Probes</a>. First author. Accepted at IEEE MLSP 2026.</p></div>
+            <span class="label">2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="contact">
+      <div class="two-col">
+        <div class="stack" style="--gap:1rem">
+          <h2>Contact</h2>
+          <p class="muted">Write to me about ranking and retrieval, LLM systems, evaluation or ML serving.</p>
+        </div>
+        <ul class="contact-list">
+          <li><span class="label">Email</span><a href="mailto:stoneyey99@gmail.com">stoneyey99@gmail.com</a></li>
+          <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/stoneye">linkedin.com/in/stoneye</a></li>
+          <li><span class="label">Paper</span><a href="https://arxiv.org/abs/2609.04516">arxiv.org/abs/2609.04516</a></li>
+          <li><span class="label">Based in</span><span>New York, NY</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <div class="footer-grid">
+      <p><span class="label">Contact</span><br><a href="mailto:stoneyey99@gmail.com">stoneyey99@gmail.com</a></p>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/stoneye">LinkedIn</a></li>
+        <li><a href="https://arxiv.org/abs/2609.04516">Paper on arXiv</a></li>
+        <li><a href="index.html">Home</a></li>
+      </ul>
+      <p class="muted">© <span id="year">2026</span> Stone Ye</p>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

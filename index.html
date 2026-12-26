@@ -1,161 +1,158 @@
 <!DOCTYPE html>
-<html>
-  <!-- Head tag -->
-  <head>
+<html lang="en">
+<head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-  <!-- Title -->
-  <title>Yushi Ye</title>
-
-  <!--Favicon-->
-  <link rel="icon" href="source/favicon/guitar.png">
-
-  <!--Author-->
-  <meta name="author" content="Yushi Ye">
-  
-  <!-- Pure CSS -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous">
-  <link href="https://fonts.googleapis.com/css?family=Crimson+Text|Open+Sans:300,800" rel="stylesheet">
-
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="source/css/styles.css">
-  <link rel="stylesheet" href="source/css/font-awesome.css">
-  <script src="https://kit.fontawesome.com/65bfbe1174.js" crossorigin="anonymous"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@700&display=swap" rel="stylesheet">
-
-  <!-- Google Analytics -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stone Ye</title>
+  <meta name="description" content="Stone (Yushi) Ye is an AI and ML engineer in New York working on recommendation, search and LLM systems, and the evaluation that decides whether they ship.">
+  <meta property="og:title" content="Stone Ye, AI and ML engineer">
+  <meta property="og:description" content="Recommendation, search and LLM systems for production. I also play guitar, and the strings on this site are playable.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://stoneyey.github.io/assets/og.png">
+  <meta property="og:url" content="https://stoneyey.github.io/">
+  <link rel="canonical" href="https://stoneyey.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sy-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Yushi (Stone) Ye","alternateName":"Stone Ye","url":"https://stoneyey.github.io/","image":"https://stoneyey.github.io/assets/stone-ye.jpg","jobTitle":"AI & ML Engineer","worksFor":{"@type":"Organization","name":"Spangle.ai"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},{"@type":"CollegeOrUniversity","name":"Beijing University of Posts and Telecommunications"}],"sameAs":["https://www.linkedin.com/in/stoneye","https://arxiv.org/abs/2609.04516"]}
+  </script>
 </head>
-  <body>
-
-    <!-- whole body-->
-    
-      <!-- Header -->
-  <nav class="navbar navbar-toggleable-sm navbar-light px-1 py-3 my-3 mb-sm-5">
-    <div class="container-fluid">
-  <a class="navbar-brand ml-2 row d-flex justify-content-center" href="index.html">Yushi YE</a>
-  <button class="navbar-toggler navbar-toggler-right py-2" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-
-  <div class="collapse navbar-collapse text-center" id="navbarCollapse">
-    <ul class="navbar-nav ml-auto my-auto">
-      
-        <li class="nav-item">
-          <a class="nav-link" href="me.html">About</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="index.html">Projects</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="music.html">Music</a>
-        </li>
-    </ul>
-    <hr class="hidden-md-up" />
-  </div>
-</nav>
-
-
-
-<div class="row">
-       <div class="col-md-6 col-12 mb-4">
-  <div class="hovereffect">
-    <a href="project1.html">
-      <img class="img-fluid" style = "border-radius: 15px;"src="source/images/project1.png" alt="p1">
-      <div class="overlay">
-        <span class="overlay-text">PandaReverb Plugin</span>
-    <span class="overlay-des">Real-time Plugin built in JUCE</span>
-      </div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap site-header">
+    <a class="brand" href="index.html" aria-label="Stone Ye, home">
+      <svg viewBox="0 0 24 27" aria-hidden="true"><path class="pick" d="M12 26.5C7 20 1 14.5 1 8.2 1 3.4 5.6.5 12 .5s11 2.9 11 7.7c0 6.3-6 11.8-11 18.3z"/><text class="pick-letter" x="12" y="13.6" text-anchor="middle">S</text></svg>
+      Stone Ye
     </a>
-  </div>
-</div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="controls">
+      <button class="ctl" id="sound-toggle" type="button" aria-pressed="false" aria-label="Sound">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6v4h2.5L8 13V3L4.5 6z"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9"/></svg>
+        <span class="ctl-text">Sound off</span>
+      </button>
+      <button class="ctl" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+        <span class="ctl-text">Light</span>
+      </button>
+    </div>
+  </header>
 
-<div class="col-md-6 col-12 mb-4">
-  <div class="hovereffect">
-    <a href="project2.html">
-      <img class="img-fluid " style = "border-radius: 15px;" src="source/images/project2.png" alt="p2">
-      <div class="overlay">
-        <span class="overlay-text">Pitch Detection Web Application</span>
-    <span class="overlay-des">Auto-correlation Algorithm Implementation</span>
+  <main id="main">
+    <section class="wrap hero">
+      <p class="label">AI &amp; ML engineer · New York</p>
+      <h1>Stone Ye</h1>
+      <div class="hero-grid">
+        <div class="stack" style="--gap:1.5rem">
+          <p class="lede">I build recommendation, search and LLM systems for production, and the evaluation that decides whether they ship.</p>
+          <div class="hero-links">
+            <a class="btn btn--solid" href="projects.html">See the projects</a>
+            <a class="btn" href="timeline.html">Timeline</a>
+            <a class="btn" href="mailto:stoneyey99@gmail.com">Email me</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt class="label">Now</dt><dd>AI &amp; ML Engineer at Spangle.ai</dd></div>
+          <div><dt class="label">Before</dt><dd>Interactive Brokers, MilesAhead.ai, TRS</dd></div>
+          <div><dt class="label">Studied</dt><dd>Carnegie Mellon (M.S. ECE), BUPT</dd></div>
+          <div><dt class="label">Also</dt><dd>Guitarist. First-author paper on steering music models, IEEE MLSP 2026</dd></div>
+        </dl>
       </div>
-    </a>
-  </div>
-</div>
+    </section>
 
-
-<!-- <div class="col-md-6 col-12 mb-4">
-  <div class="hovereffect">
-    <a href="project3.html">
-      <img class="img-fluid" style = "border-radius: 15px;" src="source/images/daydream.png" alt="p4">
-      <div class="overlay">
-        <span class="overlay-text">Daydream</span>
-        <span class="overlay-des">Sound design/Composition</span>
+    <div class="strings strings--neck" data-readout="readout">
+      <canvas role="img" aria-label="A guitar fretboard with six strings. Use the chord and strum buttons below to play it."></canvas>
+    </div>
+    <div class="wrap neck-bar">
+      <div class="chords" role="group" aria-label="Chord">
+        <span class="label">Chord</span>
+        <button class="chord" type="button" data-chord="G">G</button>
+        <button class="chord" type="button" data-chord="D">D</button>
+        <button class="chord" type="button" data-chord="Em">Em</button>
+        <button class="chord" type="button" data-chord="C">C</button>
+        <button class="chord" type="button" data-chord="Am">Am</button>
+        <button class="chord" type="button" data-chord="Open">Open</button>
+        <button class="chord" type="button" data-strum>Strum</button>
       </div>
-    </a>
-  </div>
-</div> -->
+      <p class="neck-hint"><span class="hint-mouse">Move across the strings to strum. Click a fret to play that note. Turn sound on to hear it.</span><span class="hint-touch">Tap a fret to play a note, or press Strum. Turn sound on to hear it.</span></p>
+      <p class="label readout" id="readout" aria-live="polite"></p>
+    </div>
 
-<div class="col-md-6 col-12 mb-4">
-  <div class="hovereffect">
-    <a href="project4.html">
-      <img class="img-fluid" style = "border-radius: 15px;" src="source/images/ramen.png" alt="p4">
-      <div class="overlay">
-        <span class="overlay-text">TOTORO Ramen Order System</span>
-        <span class="overlay-des">Software Engineering Coursework</span>
+    <section class="wrap section">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <a href="projects.html">All projects</a>
       </div>
-    </a>
-  </div>
-</div>
+      <ol class="setlist">
+        <li><a href="projects.html#parse-distillation">
+          <span class="track-no">A1</span>
+          <span><span class="track-title">A 27B open model that ties its teacher</span>
+          <span class="track-sub">LoRA fine-tuning for conversational search parsing. The student matches the frontier model that labeled its data on an independent holdout.</span></span>
+          <span class="track-meta">LLM fine-tuning</span>
+        </a></li>
+        <li><a href="projects.html#replay-training">
+          <span class="track-no">A2</span>
+          <span><span class="track-title">Training on what serving ranks</span>
+          <span class="track-sub">Recommendation rankers now train and pass their release gate on a replay of the serving code, with a leak check on every run.</span></span>
+          <span class="track-meta">Ranking · MLOps</span>
+        </a></li>
+        <li><a href="projects.html#hidden-loss">
+          <span class="track-no">A3</span>
+          <span><span class="track-title">The offline metric that hid an 18-point loss</span>
+          <span class="track-sub">A ranker with a healthy test NDCG would have lost badly in the list the shopper sees. Found before launch.</span></span>
+          <span class="track-meta">Evaluation</span>
+        </a></li>
+        <li><a href="projects.html#pitch-steering">
+          <span class="track-no">B1</span>
+          <span><span class="track-title">Steering a music model toward a melody</span>
+          <span class="track-sub">A 125k-parameter probe reads pitch classes from a diffusion model's latent space and pushes generation toward the notes you ask for. No retraining.</span></span>
+          <span class="track-meta">Research · IEEE MLSP 2026</span>
+        </a></li>
+      </ol>
+    </section>
 
-<div class="col-md-6 col-12 mb-4">
-  <div class="hovereffect">
-    <a href="project5.html">
-      <img class="img-fluid" style = "border-radius: 15px;" src="source/images/car.png" alt="p4">
-      <div class="overlay">
-        <span class="overlay-text">Pikachu Guide Car</span>
-        <span class="overlay-des">Arduino Based Bluetooth Controlled Car</span>
+    <section class="wrap section">
+      <div class="section-head"><h2>In numbers</h2></div>
+      <div class="figures">
+        <div class="figure"><b>0.761 each</b><span>Exact-parse accuracy of my fine-tuned 27B open model and of its frontier teacher on an independent 238-turn holdout, measured offline. 95% interval of the difference: −0.039 to +0.035.</span></div>
+        <div class="figure"><b>−18 pts</b><span>Add-to-cart hit rate a new ranker would have lost in the served list (25.2% to 7.0%) while its own test metric looked healthy. Found offline. It never shipped.</span></div>
+        <div class="figure"><b>2.4×</b><span>Melodic coherence from inference-time steering of Stable Audio Open, in my first-author paper accepted at IEEE MLSP 2026.</span></div>
+        <div class="figure"><b>In production</b><span>Rankers trained and gated on a replay of the serving code serve several retail brands, each with a weekly retrain.</span></div>
       </div>
-    </a>
-  </div>
-</div>
+    </section>
 
-<!-- <div class="col-md-6 col-12 mb-4">
-  <div class="hovereffect">
-    <a href="project6.html">
-      <img class="img-fluid" style = "border-radius: 15px;" src="source/images/daydream.png" alt="p4">
-      <div class="overlay">
-        <span class="overlay-text">Daydream</span>
-        <span class="overlay-des">Sound design/Composition.</span>
+    <section class="wrap section">
+      <div class="two-col">
+        <h2>Music and machines</h2>
+        <div class="stack measure" style="--gap:1rem">
+          <p>I play guitar, and most of my early engineering was about sound: a reverb plugin, a pitch detector, a query-by-humming system, then models that generate music. The fretboard above is a small Karplus-Strong synthesizer built for this site. Each string is a plucked-string model, tuned E A D G B e.</p>
+          <p>Tuning a guitar, I start by ear and finish against a reference. On models I do the same: form a guess from examples, check it against a held-out reference, and let the reference win.</p>
+          <p><a href="about.html">More about me</a></p>
+        </div>
       </div>
-    </a>
-  </div>
-</div> -->
+    </section>
+  </main>
 
-</div>
-
-<div class = "row d-flex justify-content-center">
- <a class="btn btn-social-icon btn-soundcloud" href="https://soundcloud.com/user-438668836">
-    <span class="fa fa-soundcloud"></span>
-  </a>
-  <a href="mailto:yushiye@andrew.cmu.edu" class="btn btn-social-icon btn-soundcloud">
-    <span class="fa fa-envelope"></span>
-  </a>
-  <a class="btn btn-social-icon btn-instagram" href="https://www.instagram.com/stoneyey/">
-    <span class="fa fa-instagram"></span>
-  </a>
-</div>
-
-</div>
-
-
-    <!-- After footer scripts -->
-    <script src="https://code.jquery.com/jquery-3.1.1.slim.min.js" integrity="sha384-A7FZj7v+d/sdmMqp/nOQwliLvUsJfDHW+k9Omg/a/EheAdgtzNs3hpfag6Ed950n" crossorigin="anonymous"></script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.0/js/tether.min.js" integrity="sha384-DztdAPBWPRXSA/3eYEEUWrWCy7G5KFbe8fFjk5JAIxUYHKkDx6Qin1DkWx51bBrb" crossorigin="anonymous"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js" integrity="sha384-vBWWzlZJ8ea9aCX4pEW3rVHjgjt7zpkNpZk+02D9phzyeVkE+jo0ieGizqPLForn" crossorigin="anonymous"></script>
-
-  </body>
+  <footer class="wrap site-footer">
+    <div class="footer-grid">
+      <p><span class="label">Contact</span><br><a href="mailto:stoneyey99@gmail.com">stoneyey99@gmail.com</a></p>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/stoneye">LinkedIn</a></li>
+        <li><a href="https://arxiv.org/abs/2609.04516">Paper on arXiv</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+      </ul>
+      <p class="muted">© <span id="year">2026</span> Stone Ye</p>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
 </html>
