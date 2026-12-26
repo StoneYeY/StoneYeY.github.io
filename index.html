@@ -27,122 +27,118 @@
   <nav class="navbar navbar-light px-1 py-3 my-3 mb-sm-5 site-nav" aria-label="Main">
     <a class="navbar-brand" href="index.html">Stone Ye</a>
     <ul class="navbar-nav">
+      <li class="nav-item active"><a class="nav-link" href="index.html" aria-current="page">Timeline</a></li>
+      <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
       <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-      <li class="nav-item active"><a class="nav-link" href="index.html" aria-current="page">Projects</a></li>
-      <li class="nav-item"><a class="nav-link" href="timeline.html">Timeline</a></li>
     </ul>
   </nav>
   <main id="main">
     <header class="intro">
-      <h1>AI &amp; ML engineer in New York</h1>
-      <p>I build recommendation, search and LLM systems for production, and the evaluation that decides whether they ship.</p>
+      <h1>Timeline</h1>
+      <p>3+ YOE in production ML systems, post-training and software engineering.</p>
     </header>
-
-    <h2 class="sr-only" id="projects">Projects</h2>
-    <div class="row">
-      <div class="col-md-6 col-12 mb-5">
-        <a class="card-link" href="project-parse-distillation.html">
-          <div class="hovereffect">
-            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #e3d7f5, #f7cfe1)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg></div>
-            <div class="overlay"><span class="overlay-des">LoRA fine-tuning for conversational search parsing, from data to serving cost.</span></div>
-          </div>
-          <span class="card-title">A 27B open model that ties its teacher</span>
-          <span class="card-cat">Spangle.ai · LLM fine-tuning</span>
-        </a>
+    <section class="row chapter" id="spangle">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5 chapter-when">
+        <p class="when">Sep 2026 – present</p>
+        <p class="where">New York, NY · Work</p>
       </div>
-      <div class="col-md-6 col-12 mb-5">
-        <a class="card-link" href="project-replay-training.html">
-          <div class="hovereffect">
-            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #d5e6f7, #c7d3f3)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
-            <div class="overlay"><span class="overlay-des">Replay-based training data, a leak check and a release gate for recommendation rankers.</span></div>
-          </div>
-          <span class="card-title">Training on what serving ranks</span>
-          <span class="card-cat">Spangle.ai · Ranking · MLOps</span>
-        </a>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5 chapter-body">
+        <h2>Spangle.ai</h2>
+        <p class="role">AI &amp; ML Engineer</p>
+        <div class="portfolio-content">
+          <ul>
+            <li>Rebuilt how recommendation rankers are trained and judged. Training rows and the release gate now come from replaying the serving code on logged sessions. Replay-trained rankers have gone to production for several retail brands, each behind a weekly retrain and a release gate.</li>
+            <li>Replayed a newly trained ranker through the real service before launch and found it would have cut add-to-cart hit rate in the served list from 25.2% to 7.0%, while its own test NDCG@10 read 0.565. It did not ship, and the finding became evidence for the training redesign.</li>
+            <li>Fine-tuned Qwen and DeepSeek models with LoRA for conversational search parsing on 4,154 teacher-labeled rows. The 27B student ties its frontier teacher on an independent 238-turn holdout (0.761 exact parse each). In a load test on one H100 with FP8 under vLLM it reached 4.28 turns per second. It has not served live traffic.</li>
+            <li>Onboarded viewed-together candidates brand by brand, and wrote the serving rules that decide which version of a product a shopper sees: size twins, colorways, sold-out items.</li>
+            <li>Added endpoint alarms, found and fixed a race in an artifact copy job, and serialized the catalog update trigger.</li>
+            <li>90 pull requests merged in the first three months. My rule is a failing test first, and a dev rollout before production.</li>
+          </ul>
+          <p class="hashtags"><b>#Python #PyTorch #XGBoost #FAISS #LoRA #vLLM #AWS SageMaker #BigQuery</b></p>
+          <p><a href="projects.html">Read the case studies</a></p>
+        </div>
       </div>
-      <div class="col-md-6 col-12 mb-5">
-        <a class="card-link" href="project-hidden-loss.html">
-          <div class="hovereffect">
-            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #f9d2cb, #f6e0c9)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-            <div class="overlay"><span class="overlay-des">Checking a ranker in the list the shopper sees, before launch.</span></div>
-          </div>
-          <span class="card-title">The offline metric that hid an 18-point loss</span>
-          <span class="card-cat">Spangle.ai · Evaluation</span>
-        </a>
+    </section>
+    <section class="row chapter" id="ibkr">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5 chapter-when">
+        <p class="when">Mar 2026 – Aug 2026</p>
+        <p class="where">Greenwich, CT · Work</p>
       </div>
-      <div class="col-md-6 col-12 mb-5">
-        <a class="card-link" href="project-visitor-features.html">
-          <div class="hovereffect">
-            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #fdf0dc, #f8dcc0)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-            <div class="overlay"><span class="overlay-des">Paired ablations, a placebo arm, and features that vary across candidates.</span></div>
-          </div>
-          <span class="card-title">Visitor features: a null result, then a redesign</span>
-          <span class="card-cat">Spangle.ai · Ranking</span>
-        </a>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5 chapter-body">
+        <h2>Interactive Brokers Group</h2>
+        <p class="role">Software Engineer III</p>
+        <div class="portfolio-content">
+          <ul>
+            <li>Replaced polling that generated 1–2M database queries a day with event-driven queue processing, for a workflow of roughly 10K daily transactions.</li>
+            <li>Modernized Spring Boot and JBoss margin and capital services on systems supporting 2M+ accounts, and integrated cashiering operations with clearing and settlement systems.</li>
+            <li>Integrated LLM-based financial-document parsing with cross-field validation and regulatory-schema checks. Its structured output feeds account-freeze and withdrawal workflows.</li>
+          </ul>
+          <p class="hashtags"><b>#Java #Spring Boot #JBoss #Event-driven queues #SQL</b></p>
+        </div>
       </div>
-      <div class="col-md-6 col-12 mb-5">
-        <a class="card-link" href="project-one-card.html">
-          <div class="hovereffect">
-            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #d6efe4, #c9e2f2)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
-            <div class="overlay"><span class="overlay-des">Viewed-together candidates onboarded brand by brand, and rules for which version of a product to show.</span></div>
-          </div>
-          <span class="card-title">Candidates, and one card per product</span>
-          <span class="card-cat">Spangle.ai · Retrieval</span>
-        </a>
+    </section>
+    <section class="row chapter" id="milesahead">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5 chapter-when">
+        <p class="when">Jan 2025 – Mar 2026</p>
+        <p class="where">Pittsburgh, PA · Work</p>
       </div>
-      <div class="col-md-6 col-12 mb-5">
-        <a class="card-link" href="project-search.html">
-          <div class="hovereffect">
-            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #e8e2f8, #cfdcf6)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-            <div class="overlay"><span class="overlay-des">Sale intent, exact-term pins, and a positional join in hybrid retrieval.</span></div>
-          </div>
-          <span class="card-title">Search a merchandiser can steer</span>
-          <span class="card-cat">Spangle.ai · Search</span>
-        </a>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5 chapter-body">
+        <h2>MilesAhead.ai</h2>
+        <p class="role">Machine Learning Engineer, music generation</p>
+        <div class="portfolio-content">
+          <ul>
+            <li>Fine-tuned Stable Diffusion on spectrograms for text-to-audio. One clip generates in under five seconds.</li>
+            <li>Built a GPU-accelerated data pipeline for 100K+ Free Music Archive tracks, with 10× compression and about 1K samples a minute through batched codec processing. Containerized the services for integration.</li>
+            <li>Conditioned generation on symbolic music embeddings and MERT audio encoders to hold melody and harmony, and cut conditioned-generation latency by 40%.</li>
+          </ul>
+          <p class="hashtags"><b>#PyTorch #Stable Diffusion #MERT #Docker #GPU pipelines</b></p>
+        </div>
       </div>
-      <div class="col-md-6 col-12 mb-5">
-        <a class="card-link" href="project-reliability.html">
-          <div class="hovereffect">
-            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #f8d9e3, #e6d3f3)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></div>
-            <div class="overlay"><span class="overlay-des">Alarms sized from measured noise, a race in an artifact copy, and catalog updates that cannot overlap.</span></div>
-          </div>
-          <span class="card-title">Failures that announce themselves</span>
-          <span class="card-cat">Spangle.ai · Reliability</span>
-        </a>
+    </section>
+    <section class="row chapter" id="cmu">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5 chapter-when">
+        <p class="when">Jan 2024 – Dec 2025</p>
+        <p class="where">Pittsburgh, PA · Study</p>
       </div>
-      <div class="col-md-6 col-12 mb-5">
-        <a class="card-link" href="project-pitch-steering.html">
-          <div class="hovereffect">
-            <img class="cover" src="source/images/cover-waveform.jpg" alt="" loading="lazy">
-            <div class="overlay"><span class="overlay-des">First-author paper accepted at IEEE MLSP 2026.</span></div>
-          </div>
-          <span class="card-title">Steering a music model toward a melody</span>
-          <span class="card-cat">IEEE MLSP 2026 · Research</span>
-        </a>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5 chapter-body">
+        <h2>Carnegie Mellon University</h2>
+        <p class="role">M.S., Electrical and Computer Engineering (AI &amp; ML) · GPA 3.8/4.0</p>
+        <div class="portfolio-content">
+          <ul>
+            <li>First-author paper, <a href="https://arxiv.org/abs/2609.04516">Pitch-class Steering for Diffusion-based Music Generation via Latent-space Probes</a>, accepted at IEEE MLSP 2026. <a href="project-pitch-steering.html">How it works</a>.</li>
+          </ul>
+        </div>
       </div>
-      <div class="col-md-6 col-12 mb-5">
-        <a class="card-link" href="project-music-generation.html">
-          <div class="hovereffect">
-            <img class="cover" src="source/images/cover-pedals.jpg" alt="" loading="lazy">
-            <div class="overlay"><span class="overlay-des">Music generation and an audio data pipeline at MilesAhead.ai.</span></div>
-          </div>
-          <span class="card-title">Text-to-audio in under five seconds</span>
-          <span class="card-cat">MilesAhead.ai · Generative audio</span>
-        </a>
+    </section>
+    <section class="row chapter" id="trs">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5 chapter-when">
+        <p class="when">Oct 2022 – Dec 2024</p>
+        <p class="where">Hybrid · Work</p>
       </div>
-      <div class="col-md-6 col-12 mb-5">
-        <a class="card-link" href="project-event-queue.html">
-          <div class="hovereffect">
-            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #fbeed3, #f7d7c8)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-            <div class="overlay"><span class="overlay-des">Backend work on brokerage services at Interactive Brokers.</span></div>
-          </div>
-          <span class="card-title">From polling to events</span>
-          <span class="card-cat">Interactive Brokers · Backend</span>
-        </a>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5 chapter-body">
+        <h2>TRS Information Technology</h2>
+        <p class="role">Software Engineer II</p>
+        <div class="portfolio-content">
+          <ul>
+            <li>Standardized API schemas and built reusable Spring Boot services for the platform's ML workflows.</li>
+            <li>Wrote Selenium and JUnit regression suites, API validation and performance benchmarks for a React and Spring Boot platform.</li>
+          </ul>
+          <p class="hashtags"><b>#Java #Spring Boot #React #Selenium #JUnit</b></p>
+        </div>
       </div>
-    </div>
-
-    <p class="page-note">The first seven are my current work at Spangle.ai, a commerce AI company. Clients are not named, and the figures are model-quality measurements from offline evaluation unless a line says otherwise. Hit@10 is the share of held-out requests in which a product the shopper went on to interact with appears in the first ten cards.</p>
+    </section>
+    <section class="row chapter" id="bupt">
+      <div class="col-lg-4 col-12 pt-3 px-4 pr-lg-5 chapter-when">
+        <p class="when">Aug 2017 – May 2021</p>
+        <p class="where">Beijing, China · Study</p>
+      </div>
+      <div class="col-lg-8 col-12 pt-3 px-4 pr-lg-5 chapter-body">
+        <h2>Beijing University of Posts and Telecommunications</h2>
+        <p class="role">B.S., Telecommunications Engineering with Management · GPA 3.8/4.0</p>
+        <div class="portfolio-content">
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-foot">
     <div class="row d-flex justify-content-center social">

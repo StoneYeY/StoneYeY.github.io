@@ -2,10 +2,152 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=index.html">
-  <link rel="canonical" href="https://stoneyey.github.io/">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Projects | Stone Ye</title>
+  <meta name="description" content="Ten case studies: recommendation ranking, search, LLM fine-tuning, music generation and backend systems.">
+  <meta name="author" content="Stone Ye">
+  <meta property="og:title" content="Projects | Stone Ye">
+  <meta property="og:description" content="Ten case studies: recommendation ranking, search, LLM fine-tuning, music generation and backend systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://stoneyey.github.io/source/images/og.png">
+  <meta property="og:url" content="https://stoneyey.github.io/projects.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://stoneyey.github.io/projects.html">
+  <link rel="icon" href="source/favicon/guitar.png">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=Crimson+Text:400,600|Open+Sans:300,400,600,800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="source/css/styles.css">
 </head>
-<body><p><a href="index.html">The projects are on the home page.</a></p></body>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar navbar-light px-1 py-3 my-3 mb-sm-5 site-nav" aria-label="Main">
+    <a class="navbar-brand" href="index.html">Stone Ye</a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" href="index.html">Timeline</a></li>
+      <li class="nav-item active"><a class="nav-link" href="projects.html" aria-current="page">Projects</a></li>
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <header class="intro">
+      <h1>Projects</h1>
+      <p>I build recommendation, search and LLM systems for production, and the evaluation that decides whether they ship.</p>
+    </header>
+
+    <div class="row">
+      <div class="col-md-6 col-12 mb-5">
+        <a class="card-link" href="project-parse-distillation.html">
+          <div class="hovereffect">
+            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #e3d7f5, #f7cfe1)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg></div>
+            <div class="overlay"><span class="overlay-des">LoRA fine-tuning for conversational search parsing, from data to serving cost.</span></div>
+          </div>
+          <span class="card-title">A 27B open model that ties its teacher</span>
+          <span class="card-cat">Spangle.ai · LLM fine-tuning</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-12 mb-5">
+        <a class="card-link" href="project-replay-training.html">
+          <div class="hovereffect">
+            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #d5e6f7, #c7d3f3)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+            <div class="overlay"><span class="overlay-des">Replay-based training data, a leak check and a release gate for recommendation rankers.</span></div>
+          </div>
+          <span class="card-title">Training on what serving ranks</span>
+          <span class="card-cat">Spangle.ai · Ranking · MLOps</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-12 mb-5">
+        <a class="card-link" href="project-hidden-loss.html">
+          <div class="hovereffect">
+            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #f9d2cb, #f6e0c9)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+            <div class="overlay"><span class="overlay-des">Checking a ranker in the list the shopper sees, before launch.</span></div>
+          </div>
+          <span class="card-title">The offline metric that hid an 18-point loss</span>
+          <span class="card-cat">Spangle.ai · Evaluation</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-12 mb-5">
+        <a class="card-link" href="project-visitor-features.html">
+          <div class="hovereffect">
+            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #fdf0dc, #f8dcc0)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+            <div class="overlay"><span class="overlay-des">Paired ablations, a placebo arm, and features that vary across candidates.</span></div>
+          </div>
+          <span class="card-title">Visitor features: a null result, then a redesign</span>
+          <span class="card-cat">Spangle.ai · Ranking</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-12 mb-5">
+        <a class="card-link" href="project-one-card.html">
+          <div class="hovereffect">
+            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #d6efe4, #c9e2f2)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
+            <div class="overlay"><span class="overlay-des">Viewed-together candidates onboarded brand by brand, and rules for which version of a product to show.</span></div>
+          </div>
+          <span class="card-title">Candidates, and one card per product</span>
+          <span class="card-cat">Spangle.ai · Retrieval</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-12 mb-5">
+        <a class="card-link" href="project-search.html">
+          <div class="hovereffect">
+            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #e8e2f8, #cfdcf6)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+            <div class="overlay"><span class="overlay-des">Sale intent, exact-term pins, and a positional join in hybrid retrieval.</span></div>
+          </div>
+          <span class="card-title">Search a merchandiser can steer</span>
+          <span class="card-cat">Spangle.ai · Search</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-12 mb-5">
+        <a class="card-link" href="project-reliability.html">
+          <div class="hovereffect">
+            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #f8d9e3, #e6d3f3)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></div>
+            <div class="overlay"><span class="overlay-des">Alarms sized from measured noise, a race in an artifact copy, and catalog updates that cannot overlap.</span></div>
+          </div>
+          <span class="card-title">Failures that announce themselves</span>
+          <span class="card-cat">Spangle.ai · Reliability</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-12 mb-5">
+        <a class="card-link" href="project-pitch-steering.html">
+          <div class="hovereffect">
+            <img class="cover" src="source/images/cover-waveform.jpg" alt="" loading="lazy">
+            <div class="overlay"><span class="overlay-des">First-author paper accepted at IEEE MLSP 2026.</span></div>
+          </div>
+          <span class="card-title">Steering a music model toward a melody</span>
+          <span class="card-cat">IEEE MLSP 2026 · Research</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-12 mb-5">
+        <a class="card-link" href="project-music-generation.html">
+          <div class="hovereffect">
+            <img class="cover" src="source/images/cover-pedals.jpg" alt="" loading="lazy">
+            <div class="overlay"><span class="overlay-des">Music generation and an audio data pipeline at MilesAhead.ai.</span></div>
+          </div>
+          <span class="card-title">Text-to-audio in under five seconds</span>
+          <span class="card-cat">MilesAhead.ai · Generative audio</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-12 mb-5">
+        <a class="card-link" href="project-event-queue.html">
+          <div class="hovereffect">
+            <div class="cover cover--icon" style="background-image:linear-gradient(135deg, #fbeed3, #f7d7c8)"><svg class="cover-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <div class="overlay"><span class="overlay-des">Backend work on brokerage services at Interactive Brokers.</span></div>
+          </div>
+          <span class="card-title">From polling to events</span>
+          <span class="card-cat">Interactive Brokers · Backend</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="page-note">The first seven are my current work at Spangle.ai, a commerce AI company. Clients are not named, and the figures are model-quality measurements from offline evaluation unless a line says otherwise. Hit@10 is the share of held-out requests in which a product the shopper went on to interact with appears in the first ten cards.</p>
+  </main>
+  <footer class="site-foot">
+    <div class="row d-flex justify-content-center social">
+    <a class="btn-social" href="mailto:stoneyey99@gmail.com" aria-label="Email" title="Email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+    <a class="btn-social" href="https://www.linkedin.com/in/stoneye" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+    <a class="btn-social" href="https://arxiv.org/abs/2609.04516" aria-label="Paper on arXiv" title="Paper on arXiv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></a>
+    <a class="btn-social" href="https://soundcloud.com/user-438668836" aria-label="Music on SoundCloud" title="Music on SoundCloud"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></a>
+    </div>
+    <p class="copyright">© 2026 Stone Ye</p>
+  </footer>
+</body>
 </html>

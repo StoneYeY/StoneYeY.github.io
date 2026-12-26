@@ -4,18 +4,18 @@ Static site for GitHub Pages. No build step and no script: plain HTML and one st
 
 | File | What it is |
 |---|---|
-| `index.html` | Projects: the card grid. This is the home page |
+| `index.html` | Timeline: experience and education, most recent first. This is the home page |
 | `project-<name>.html` | One page per project |
-| `timeline.html` | Experience and education, most recent first |
+| `projects.html` | Projects: the card grid |
 | `about.html` | Bio, how I work, tools, education, contact |
-| `projects.html` | Redirect to `index.html` (an address the site used before) |
+| `timeline.html` | Redirect to `index.html` (an address the site used before) |
 | `source/css/styles.css` | All styles |
 | `source/images/`, `source/favicon/` | Photos, card covers, link-preview image, tab icon |
 
 ## Editing
 
-- New project: copy a `project-<name>.html`, add a card for it in `index.html`, and update the previous / next links at the bottom of its neighbors.
-- New job or degree: add a `<section class="row chapter">` at the top of `timeline.html`.
+- New project: copy a `project-<name>.html`, add a card for it in `projects.html`, and update the previous / next links at the bottom of its neighbors.
+- New job or degree: add a `<section class="row chapter">` at the top of `index.html`.
 - The header and footer are repeated in every page; change all of them when the navigation changes.
 
 ## Address
